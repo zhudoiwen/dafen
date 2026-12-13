@@ -10,13 +10,7 @@ interface ImageItem {
 
 const images: ImageItem[] = [
   { src: "/1236_1797142018.JPG", name: "图片 1" },
-  { src: "/1249_1797145171.JPG", name: "图片 2" },
-  { src: "/1251_1797145322.JPG", name: "图片 3" },
-  { src: "/1252_1797146465.JPG", name: "图片 4" },
-  { src: "/1253_1797146490.JPG", name: "图片 5" },
-  { src: "/1254_1797146491.JPG", name: "图片 6" },
-  { src: "/1255_1797146492.JPG", name: "图片 7" },
-  { src: "/1256_1797146493.JPG", name: "图片 8" },
+  { src: "/1320_1797155943.JPG", name: "图片 2" },
 ];
 
 function QRCodeCard({ url }: { url: string }) {
