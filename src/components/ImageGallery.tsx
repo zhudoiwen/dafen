@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import QRCode from "qrcode";
 
 interface ImageItem {
@@ -32,7 +31,10 @@ function QRCodeCard({ url }: { url: string }) {
     }).then(setQrDataUrl);
   }, [url]);
 
-  if (!qrDataUrl) return <div className="w-full aspect-square bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />;
+  if (!qrDataUrl)
+    return (
+      <div className="w-full aspect-square bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
+    );
 
   return (
     <div className="bg-white rounded-lg p-2 inline-block">
@@ -62,12 +64,12 @@ export default function ImageGallery() {
           >
             {/* 图片 */}
             <div className="relative aspect-square bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={img.src}
                 alt={img.name}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                className="object-cover"
+                loading="lazy"
+                className="w-full h-full object-cover"
               />
             </div>
 
@@ -91,3 +93,4 @@ export default function ImageGallery() {
     </div>
   );
 }
+
