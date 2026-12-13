@@ -3,9 +3,11 @@ interface ImageItem {
   name: string;
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const images: ImageItem[] = [
-  { src: "/1236_1797142018.JPG", name: "图片 1" },
-  { src: "/1320_1797155943.JPG", name: "图片 2" },
+  { src: `${basePath}/1236_1797142018.JPG`, name: "图片 1" },
+  { src: `${basePath}/1320_1797155943.JPG`, name: "图片 2" },
 ];
 
 export default function ImageGallery() {
