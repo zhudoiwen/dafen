@@ -32,16 +32,16 @@ function QRCodeCard({ url }: { url: string }) {
 
   if (!qrDataUrl)
     return (
-      <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
+      <div className="w-14 h-14 bg-white/60 rounded-lg animate-pulse" />
     );
 
   return (
-    <div className="w-16 h-16 bg-white rounded-lg p-1 flex items-center justify-center">
+    <div className="w-14 h-14 bg-white rounded-lg p-1 shadow-lg backdrop-blur-sm">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={qrDataUrl}
         alt={`QR for ${url}`}
-        className="w-full h-full"
+        className="block w-full h-full"
       />
     </div>
   );
@@ -63,35 +63,28 @@ export default function ImageGallery() {
         return (
           <div
             key={img.src}
-            className="flex flex-col bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 hover:shadow-lg transition-shadow"
+            className="relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 hover:shadow-lg transition-shadow bg-zinc-100 dark:bg-zinc-800"
+            style={{ aspectRatio: "1 / 1" }}
           >
             {/* 图片 */}
-            <div
-              className="w-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden"
-              style={{ aspectRatio: "1 / 1" }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={img.src}
-                alt={img.name}
-                loading="lazy"
-                className="block w-full h-full object-cover"
-              />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={img.src}
+              alt={img.name}
+              loading="lazy"
+              className="block w-full h-full object-cover"
+            />
+
+            {/* 名称 overlay（左下角） */}
+            <div className="absolute left-2 top-2 sm:left-3 sm:top-3 px-2 py-1 rounded-lg bg-black/50 backdrop-blur-sm">
+              <p className="text-xs font-medium text-white leading-tight">
+                {img.name}
+              </p>
             </div>
 
-            {/* 底部：信息 + 二维码 */}
-            <div className="p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3">
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                  {img.name}
-                </p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
-                  {fullUrl}
-                </p>
-              </div>
-              <div className="flex-shrink-0">
-                {baseUrl && <QRCodeCard url={fullUrl} />}
-              </div>
+            {/* 微信二维码（右下角） */}
+            <div className="absolute right-2 bottom-2 sm:right-3 sm:bottom-3">
+              {baseUrl && <QRCodeCard url={fullUrl} />}
             </div>
           </div>
         );
