@@ -8,7 +8,6 @@ interface ImageItem {
   name: string;
 }
 
-// public 目录下的图片列表
 const images: ImageItem[] = [
   { src: "/1236_1797142018.JPG", name: "图片 1" },
   { src: "/1249_1797145171.JPG", name: "图片 2" },
@@ -33,13 +32,17 @@ function QRCodeCard({ url }: { url: string }) {
 
   if (!qrDataUrl)
     return (
-      <div className="w-full aspect-square bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
+      <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
     );
 
   return (
-    <div className="bg-white rounded-lg p-2 inline-block">
+    <div className="w-16 h-16 bg-white rounded-lg p-1 flex items-center justify-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={qrDataUrl} alt={`QR for ${url}`} className="w-full h-full" />
+      <img
+        src={qrDataUrl}
+        alt={`QR for ${url}`}
+        className="w-full h-full"
+      />
     </div>
   );
 }
@@ -54,27 +57,30 @@ export default function ImageGallery() {
   }, []);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-6">
       {images.map((img) => {
         const fullUrl = `${baseUrl}${img.src}`;
         return (
           <div
             key={img.src}
-            className="bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 hover:shadow-lg transition-shadow"
+            className="flex flex-col bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 hover:shadow-lg transition-shadow"
           >
             {/* 图片 */}
-            <div className="relative aspect-square bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+            <div
+              className="w-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden"
+              style={{ aspectRatio: "1 / 1" }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={img.src}
                 alt={img.name}
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="block w-full h-full object-cover"
               />
             </div>
 
             {/* 底部：信息 + 二维码 */}
-            <div className="p-4 flex items-center justify-between gap-3">
+            <div className="p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
                   {img.name}
@@ -83,7 +89,7 @@ export default function ImageGallery() {
                   {fullUrl}
                 </p>
               </div>
-              <div className="w-16 h-16 flex-shrink-0">
+              <div className="flex-shrink-0">
                 {baseUrl && <QRCodeCard url={fullUrl} />}
               </div>
             </div>
@@ -93,4 +99,3 @@ export default function ImageGallery() {
     </div>
   );
 }
-
