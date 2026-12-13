@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const githubPages = process.env.GITHUB_PAGES === "true";
-const basePath = githubPages ? "/dafen" : "";
+const basePath = githubPages ? process.env.PAGES_BASE_PATH || "/dafen1" : "";
 
 const nextConfig: NextConfig = {
   output: githubPages ? "export" : "standalone",

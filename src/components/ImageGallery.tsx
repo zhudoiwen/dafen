@@ -1,12 +1,12 @@
-import Image from "next/image";
-
 interface ImageItem {
   src: string;
   name: string;
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const images: ImageItem[] = [
-  { src: "/1236_1797142018.JPG", name: "图片 1" },
+  { src: `${basePath}/1236_1797142018.JPG`, name: "图片 1" },
 ];
 
 export default function ImageGallery() {
@@ -37,7 +37,7 @@ export default function ImageGallery() {
           <div className="absolute right-2 bottom-2 sm:right-3 sm:bottom-3 w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shadow-lg border-2 border-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/qq-qrcode.jpg"
+              src={`${basePath}/qq-qrcode.jpg`}
               alt="QQ 二维码"
               className="block w-full h-full object-cover"
             />
