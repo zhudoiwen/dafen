@@ -7,7 +7,6 @@ interface ImageItem {
 
 const images: ImageItem[] = [
   { src: "/1236_1797142018.JPG", name: "图片 1" },
-  { src: "/1249_1797145171.JPG", name: "图片 2" },
 ];
 
 export default function ImageGallery() {
