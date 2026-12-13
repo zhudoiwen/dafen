@@ -10,7 +10,6 @@ interface ImageItem {
 
 const images: ImageItem[] = [
   { src: "/1236_1797142018.JPG", name: "图片 1" },
-  { src: "/1320_1797155943.JPG", name: "图片 2" },
 ];
 
 function QRCodeCard({ url }: { url: string }) {
